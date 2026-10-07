@@ -6,5 +6,5 @@ test('lists every item and the total', () => {
   const text = formatReceipt([{ name: 'Tea', price: 3 }, { name: 'Cake', price: 4.5 }]);
   assert.match(text, /Tea/);
   assert.match(text, /Cake/);
-  assert.ok(text.includes('TOTAL  7.5'));
+  assert.ok(text.includes('TOTAL  $7.50'));
 });
