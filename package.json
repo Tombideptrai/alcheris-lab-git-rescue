@@ -4,6 +4,7 @@
   "private": true,
   "description": "Prints receipts for Tiny Shop.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "preview": "node src/preview.js"
   }
 }
