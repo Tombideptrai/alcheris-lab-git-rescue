@@ -6,8 +6,9 @@ function formatReceipt(items, code) {
   const lines = ['TINY SHOP', ''];
   let subtotal = 0;
   for (const item of items) {
-    lines.push(`${item.name}  ${money(item.price)}`);
-    subtotal += item.price;
+    const qty = item.qty || 1;
+    lines.push(`${qty} x ${item.name}  ${money(item.price * qty)}`);
+    subtotal += item.price * qty;
   }
   const total = applyDiscount(subtotal, code);
   lines.push('');

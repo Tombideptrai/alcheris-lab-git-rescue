@@ -8,3 +8,9 @@ test('lists every item and the total', () => {
   assert.match(text, /Cake/);
   assert.ok(text.includes('TOTAL  $7.50'));
 });
+
+test('multiplies the price by the quantity', () => {
+  const text = formatReceipt([{ name: 'Tea', price: 3, qty: 2 }]);
+  assert.ok(text.includes('2 x Tea  $6.00'));
+  assert.ok(text.includes('TOTAL  $6.00'));
+});
