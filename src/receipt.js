@@ -14,6 +14,8 @@ function formatReceipt(items, code) {
   lines.push('');
   if (total !== subtotal) lines.push(`Discount (${code})  -${money(subtotal - total)}`);
   lines.push(`TOTAL  ${money(total)}`);
+  lines.push('');
+  lines.push('Thanks for shopping at Tiny Shop!');
   return lines.join('\n');
 }
 
