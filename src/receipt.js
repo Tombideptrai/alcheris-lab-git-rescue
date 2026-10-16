@@ -13,7 +13,7 @@ function formatReceipt(items, code) {
   const total = applyDiscount(subtotal, code);
   lines.push('');
   if (total !== subtotal) lines.push(`Discount (${code})  -${money(subtotal - total)}`);
-  lines.push(`TOTAL  ${money(total)}`);
+  lines.push(`Total due  ${money(total)}`);
   return lines.join('\n');
 }
 
