@@ -14,3 +14,7 @@ test('multiplies the price by the quantity', () => {
   assert.ok(text.includes('2 x Tea  $6.00'));
   assert.ok(text.includes('Total due  $6.00'));
 });
+
+test('an empty cart costs nothing', () => {
+  assert.ok(formatReceipt([]).includes('Total due  $0.00'));
+});
