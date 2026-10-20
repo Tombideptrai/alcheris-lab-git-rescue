@@ -18,3 +18,8 @@ test('multiplies the price by the quantity', () => {
 test('an empty cart costs nothing', () => {
   assert.ok(formatReceipt([]).includes('Total due  $0.00'));
 });
+
+test('the header counts the items', () => {
+  const text = formatReceipt([{ name: 'Tea', price: 3, qty: 2 }, { name: 'Jam', price: 3.5 }]);
+  assert.equal(text.split('\n')[1], '3 items');
+});

@@ -3,7 +3,8 @@ const { money } = require('./money');
 
 // Builds the text of a Tiny Shop receipt.
 function formatReceipt(items, code) {
-  const lines = ['TINY SHOP - RIVERSIDE', ''];
+  const count = items.reduce((sum, item) => sum + (item.qty || 1), 0);
+  const lines = ['TINY SHOP - RIVERSIDE', `${count} items`, ''];
   let subtotal = 0;
   for (const item of items) {
     const qty = item.qty || 1;
